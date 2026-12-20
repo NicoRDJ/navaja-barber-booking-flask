@@ -1,7 +1,21 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Navaja · Upcoming bookings</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
-<body><header><b>Navaja</b><span>Upcoming bookings</span></header>
-<table><tr><th>Day</th><th>Time</th><th>Barber</th><th>Service</th><th>Client</th><th>Phone</th></tr>
-{% for day, start, barber, service, name, phone in rows %}<tr><td>{{ day }}</td><td>{{ start }}</td><td>{{ barbers[barber] }}</td><td>{{ services[service].name }}</td><td>{{ name }}</td><td>{{ phone }}</td></tr>
-{% else %}<tr><td colspan="6">No bookings yet.</td></tr>{% endfor %}
-</table></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Navaja · Upcoming bookings</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20y%3D%27.9em%27%20font-size%3D%2790%27%3E%F0%9F%92%88%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body class="admin">
+<header class="top"><a class="brand" href="/">Navaja</a><span>Front desk</span></header>
+<main>
+  <h1>Upcoming bookings</h1>
+  {% set sum = namespace(total=0) %}{% for row in rows %}{% set sum.total = sum.total + services[row[3]].price %}{% endfor %}
+  <div class="stats">
+    <div><small>Bookings</small><b>{{ rows|length }}</b></div>
+    <div><small>Expected takings</small><b>${{ sum.total }}</b></div>
+    {% for id, name in barbers.items() %}<div><small>{{ name }}</small><b>{{ rows|selectattr(2, 'equalto', id)|list|length }}</b></div>{% endfor %}
+  </div>
+  {% for day, bookings in rows|groupby(0) %}
+  <h2>{{ day }}</h2>
+  <div class="table"><table><tr><th>Time</th><th>Barber</th><th>Service</th><th>Client</th><th>Phone</th></tr>
+  {% for _day, start, barber, service, name, phone in bookings %}<tr><td><b>{{ start }}</b></td><td>{{ barbers[barber] }}</td><td>{{ services[service].name }}</td><td>{{ name }}</td><td>{{ phone }}</td></tr>{% endfor %}
+  </table></div>
+  {% else %}<p class="none">No bookings yet.</p>{% endfor %}
+</main></body></html>
