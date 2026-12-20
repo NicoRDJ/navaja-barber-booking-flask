@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Navaja · Upcoming bookings</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><header><b>Navaja</b><span>Upcoming bookings</span></header>
+<table><tr><th>Day</th><th>Time</th><th>Barber</th><th>Service</th><th>Client</th><th>Phone</th></tr>
+{% for day, start, barber, service, name, phone in rows %}<tr><td>{{ day }}</td><td>{{ start }}</td><td>{{ barbers[barber] }}</td><td>{{ services[service].name }}</td><td>{{ name }}</td><td>{{ phone }}</td></tr>
+{% else %}<tr><td colspan="6">No bookings yet.</td></tr>{% endfor %}
+</table></body></html>

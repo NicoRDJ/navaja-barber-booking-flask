@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Navaja · Book a chair</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,600;1,800&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20y%3D%27.9em%27%20font-size%3D%2790%27%3E%F0%9F%92%88%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <header><b>Navaja</b><span>Barber shop · Mon to Sat, 9 to 7</span></header>
+  <main>
+    <section class="intro">
+      <h1>Your chair,<br>your half hour.</h1>
+      <p>Choose the service, then tap a free time in the book.</p>
+      <div class="services" role="group" aria-label="Service">
+        {% for id, s in services.items() %}
+        <button type="button" data-service="{{ id }}" data-slots="{{ s.slots }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><span>{{ s.name }}</span><em>{{ s.slots * 30 }} min · ${{ s.price }}</em></button>
+        {% endfor %}
+      </div>
+      <label class="date">Day <input type="date" id="date" min="{{ today }}" value="{{ today }}"></label>
+      <p id="status" role="status"></p>
+    </section>
+    <section class="book" aria-label="Appointment book">
+      <div class="heads">{% for id, name in barbers.items() %}<h2 data-barber="{{ id }}">{{ name }}</h2>{% endfor %}</div>
+      <div id="grid"></div>
+    </section>
+  </main>
+  <dialog id="confirm">
+    <form id="form">
+      <h2 id="summary"></h2>
+      <label>Name <input name="name" autocomplete="name" required minlength="2"></label>
+      <label>Phone <input name="phone" type="tel" autocomplete="tel" required></label>
+      <p id="error" role="alert"></p>
+      <button class="go">Book it</button><button type="button" id="cancel">Back</button>
+    </form>
+    <div id="done" hidden><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="36"/><path d="M24 42l11 11 22-25"/></svg><h2>Booked</h2><p id="done-text"></p><button type="button" id="close">Done</button></div>
+  </dialog>
+  <footer>Concept demo. Navaja is a fictional barber shop.</footer>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
